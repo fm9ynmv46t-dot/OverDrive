@@ -1,0 +1,22 @@
+name: Build Overdrive IPA
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: |
+          xcodebuild archive -project Overdrive.xcodeproj -scheme Overdrive -configuration Release -sdk iphoneos -archivePath build/Overdrive.xcarchive CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+      - run: |
+          mkdir -p build/Payload
+          cp -r build/Overdrive.xcarchive/Products/Applications/Overdrive.app build/Payload/
+          cd build && zip -r Overdrive_v0.1.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Overdrive_v0.1_IPA
+          path: build/Overdrive_v0.1.ipa
