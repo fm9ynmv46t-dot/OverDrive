@@ -1,0 +1,20 @@
+name: Overdrive
+options:
+  bundleIdPrefix: com.gvizd.overdrive
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  Overdrive:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    settings:
+      base:
+        INFOPLIST_FILE: Sources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.gvizd.overdrive.game
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""
+        SWIFT_VERSION: "5.9"
